@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gendarmerie Nationale — GGD 13</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Site vitrine et portail interne de la Gendarmerie Nationale GGD 13 (Bouches-du-Rhône), serveur RP. Présente les grades, les unités, les deux concours (GAV, Sous-officier) avec lien Discord, et une annonce de recrutement vidéaste. Une zone interne protégée par un code affiche les fiches de formation GAV et SOG avec leur trame (objectifs, modules, durée, évaluation). Style sombre bleu marine et doré.">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--surface2:#eef1f8;--text:#0b1a3a;--text2:#44527a;--border:#d7deee;--navy:#0b1f4d;--navy2:#132a63;--gold:#d8a13c;--accent:#1f3d8f;color-scheme:light;
+ --sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#070d1f;--surface:#0e1733;--surface2:#131f47;--text:#eef1ff;--text2:#9aa6cf;--border:#223067;--navy:#0a1733;--navy2:#13224f;--gold:#e8b85a;--accent:#4d6fd9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070d1f;--surface:#0e1733;--surface2:#131f47;--text:#eef1ff;--text2:#9aa6cf;--border:#223067;--navy:#0a1733;--navy2:#13224f;--gold:#e8b85a;--accent:#4d6fd9;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-top:var(--sa-t);padding-bottom:var(--sa-b)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sa-t);background:var(--navy);z-index:20}
+header{position:sticky;top:var(--sa-t);z-index:10;background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:15px;letter-spacing:.5px}
+nav a{color:#cfd8f5;text-decoration:none;font-size:13px;margin-left:14px}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:64px 20px 56px}
+.hero h1{font-size:clamp(26px,6vw,40px);margin:0 0 10px;letter-spacing:1px}
+.hero p{color:#c6cfee;max-width:560px;margin:0 auto 22px;font-size:15px;line-height:1.6}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px;cursor:pointer;border:none}
+.btn-gold{background:var(--gold);color:#241a04}
+.btn-outline{background:transparent;border:1px solid #5a6aa8;color:#fff;margin-left:10px}
+section{max-width:920px;margin:0 auto;padding:48px 20px}
+h2{font-size:20px;color:var(--navy2);border-left:4px solid var(--gold);padding-left:10px}
+:root[data-theme="dark"] h2, body.dark h2{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.card b{display:block;margin-bottom:6px;color:var(--accent)}
+.card p{margin:0;font-size:13.5px;color:var(--text2);line-height:1.6}
+.notice{background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.7}
+#gate{max-width:360px;margin:30px auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+#gate input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;text-align:center;margin:12px 0}
+#err{color:#d14545;font-size:13px;min-height:16px}
+#interne{display:none}
+.fiche{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px}
+.fiche h3{margin:0 0 4px;color:var(--accent)}
+.fiche .sub{color:var(--text2);font-size:13px;margin-bottom:12px}
+.fiche table{width:100%;border-collapse:collapse;font-size:13.5px}
+.fiche td{padding:6px 4px;border-top:1px solid var(--border);vertical-align:top}
+.fiche td:first-child{width:120px;color:var(--text2);font-weight:600}
+footer{text-align:center;color:var(--text2);font-size:12px;padding:28px 20px 40px}
+</style>
+</head>
+<body>
+<header>
+ <b>GENDARMERIE NATIONALE · GGD 13</b>
+ <nav><a href="#presentation">Présentation</a><a href="#concours">Concours</a><a href="#interne-acces">Espace brigade</a></nav>
+</header>
+
+<div class="hero">
+ <h1>GROUPEMENT DE GENDARMERIE DÉPARTEMENTALE DES BOUCHES-DU-RHÔNE</h1>
+ <p>Servir, protéger, s'engager. Rejoignez une institution exigeante, humaine et au service du public.</p>
+ <a class="btn btn-gold" href="#concours">Nos concours</a>
+ <a class="btn btn-outline" href="https://discord.gg/rVhrRVYDP">Rejoindre le Discord</a>
+</div>
+
+<section id="presentation">
+ <h2>Présentation</h2>
+ <div class="grid">
+  <div class="card"><b>Unités</b><p>BTA, PSIG, SR PACA, GIGN, EDCF — des parcours variés selon votre profil et vos ambitions.</p></div>
+  <div class="card"><b>Hiérarchie</b><p>De Gendarme Adjoint Volontaire à Colonel, une progression complète avec filière formateurs.</p></div>
+  <div class="card"><b>Formation</b><p>CIAPT 1 et 2, GAIL/PIE, usage du LBD, aide-moniteur et instructeur PJ.</p></div>
+ </div>
+</section>
+
+<section id="concours">
+ <h2>Nos concours</h2>
+ <div class="grid">
+  <div class="card"><b>Gendarme Adjoint Volontaire (GAV)</b><p>Première expérience : vous assistez les gendarmes en brigade et sur le terrain.</p></div>
+  <div class="card"><b>Sous-officier de Gendarmerie (SOG)</b><p>Engagement avec plus de responsabilités : interventions, patrouilles, procédures.</p></div>
+ </div>
+ <div class="notice" style="margin-top:18px">
+  <b>🎥 Recrutement — Vidéaste</b><br>
+  La Gendarmerie recherche un vidéaste pour promouvoir ses missions et sa communication.
+  À la clé : une place de <b>sous-officier subalterne ou supérieur</b>, selon vos compétences.
+  Contactez le recrutement en MP sur Discord avec un exemple de vos réalisations.
+ </div>
+</section>
+
+<section id="interne-acces">
+ <h2>Espace brigade</h2>
+ <p style="color:var(--text2);font-size:14px">Réservé aux membres de la brigade : fiches de formation des nouveaux GAV et SOG.</p>
+ <div id="gate">
+  <div style="font-size:13px;color:var(--text2)">Code d'accès brigade</div>
+  <input id="code" type="password" placeholder="Code" autocomplete="off">
+  <div id="err"></div>
+  <button class="btn btn-gold" id="valider" style="width:100%">Entrer</button>
+ </div>
+
+ <div id="interne">
+  <div class="fiche">
+   <h3>Fiche de formation — GAV</h3>
+   <div class="sub">Trame type pour l'intégration d'un élève GAV</div>
+   <table>
+    <tr><td>Objectif</td><td>Acquérir les bases réglementaires, le respect de la chaîne hiérarchique et les gestes de premier contact.</td></tr>
+    <tr><td>Durée</td><td>2 à 3 séances encadrées avant mise en patrouille autonome.</td></tr>
+    <tr><td>Modules</td><td>CIAPT 1 (procédures de contrôle), accueil du public, rédaction de rapport, radio et code procédure.</td></tr>
+    <tr><td>Encadrement</td><td>Un sous-officier référent évalue chaque sortie et complète la fiche de suivi.</td></tr>
+    <tr><td>Évaluation</td><td>Mise en situation notée (oral + pratique) avant confirmation du grade.</td></tr>
+   </table>
+  </div>
+  <div class="fiche">
+   <h3>Fiche de formation — Sous-officier (SOG)</h3>
+   <div class="sub">Trame type pour la prise de commandement de patrouille</div>
+   <table>
+    <tr><td>Objectif</td><td>Diriger une patrouille, gérer une intervention à risque, encadrer des GAV.</td></tr>
+    <tr><td>Durée</td><td>3 à 4 séances, dont une mise en situation complexe (forcené, accident, braquage).</td></tr>
+    <tr><td>Modules</td><td>CIAPT 2, GAIL/PIE, usage du LBD, gestion de garde à vue, légitime défense.</td></tr>
+    <tr><td>Encadrement</td><td>Un officier ou sous-officier supérieur valide chaque étape de la progression.</td></tr>
+    <tr><td>Évaluation</td><td>Entretien de commandement + débrief des situations rencontrées en patrouille.</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<footer>Gendarmerie Nationale · GGD 13 · Serveur RP — contact via Discord</footer>
+
+<script>
+document.getElementById('valider').onclick=function(){
+ var v=document.getElementById('code').value.trim().toUpperCase();
+ if(v==='GGD13'){
+   document.getElementById('gate').style.display='none';
+   document.getElementById('interne').style.display='block';
+ } else {
+   document.getElementById('err').textContent='Code incorrect.';
+ }
+};
+</script>
+</body>
+</html>
