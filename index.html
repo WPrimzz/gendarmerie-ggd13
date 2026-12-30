@@ -3,115 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <title>Gendarmerie Nationale — GGD 13</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="Site vitrine et portail interne de la Gendarmerie Nationale GGD 13 (Bouches-du-Rhône), serveur RP. Présente les grades, les unités, les deux concours (GAV, Sous-officier) avec lien Discord, et une annonce de recrutement vidéaste. Une zone interne protégée par un code affiche les fiches de formation GAV et SOG avec leur trame (objectifs, modules, durée, évaluation). Style sombre bleu marine et doré.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--surface:#fff;--surface2:#eef1f8;--text:#0b1a3a;--text2:#44527a;--border:#d7deee;--navy:#0b1f4d;--navy2:#132a63;--gold:#d8a13c;--accent:#1f3d8f;color-scheme:light;
- --sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#070d1f;--surface:#0e1733;--surface2:#131f47;--text:#eef1ff;--text2:#9aa6cf;--border:#223067;--navy:#0a1733;--navy2:#13224f;--gold:#e8b85a;--accent:#4d6fd9;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#070d1f;--surface:#0e1733;--surface2:#131f47;--text:#eef1ff;--text2:#9aa6cf;--border:#223067;--navy:#0a1733;--navy2:#13224f;--gold:#e8b85a;--accent:#4d6fd9;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-top:var(--sa-t);padding-bottom:var(--sa-b)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sa-t);background:var(--navy);z-index:20}
-header{position:sticky;top:var(--sa-t);z-index:10;background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header b{font-size:15px;letter-spacing:.5px}
-nav a{color:#cfd8f5;text-decoration:none;font-size:13px;margin-left:14px}
+:root{--navy:#061330;--navy2:#0d2155;--navy3:#132a63;--gold:#d9ad4f;--gold2:#f0cd7a;--ink:#eef1ff;--ink2:#aab6e3;--line:#24346f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1px}
+a{color:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(6,19,48,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}
+header .brand{display:flex;align-items:center;gap:8px;font-family:'Oswald';font-weight:700;font-size:13px;white-space:nowrap}
+header img{height:28px;flex:none}
+nav{display:flex;overflow-x:auto;gap:2px;-ms-overflow-style:none;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--ink2);text-decoration:none;font-size:12px;margin-left:12px;font-weight:600;white-space:nowrap}
 nav a:hover{color:var(--gold)}
-.hero{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:64px 20px 56px}
-.hero h1{font-size:clamp(26px,6vw,40px);margin:0 0 10px;letter-spacing:1px}
-.hero p{color:#c6cfee;max-width:560px;margin:0 auto 22px;font-size:15px;line-height:1.6}
-.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px;cursor:pointer;border:none}
-.btn-gold{background:var(--gold);color:#241a04}
-.btn-outline{background:transparent;border:1px solid #5a6aa8;color:#fff;margin-left:10px}
-section{max-width:920px;margin:0 auto;padding:48px 20px}
-h2{font-size:20px;color:var(--navy2);border-left:4px solid var(--gold);padding-left:10px}
-:root[data-theme="dark"] h2, body.dark h2{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
-.card b{display:block;margin-bottom:6px;color:var(--accent)}
-.card p{margin:0;font-size:13.5px;color:var(--text2);line-height:1.6}
-.notice{background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.7}
-#gate{max-width:360px;margin:30px auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
-#gate input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;text-align:center;margin:12px 0}
-#err{color:#d14545;font-size:13px;min-height:16px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.4) saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,19,48,.35) 0%,rgba(6,19,48,.55) 60%,var(--navy) 100%)}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:0 24px}
+.hero-content .tag{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:600}
+.hero-content h1{font-size:clamp(34px,7vw,58px);margin:12px 0;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.hero-content p{color:var(--ink2);font-size:16px;max-width:520px;margin:0 auto 28px}
+.btn{display:inline-block;padding:14px 26px;border-radius:4px;font-weight:700;text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1px solid transparent;transition:.2s}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231703}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-outline{background:transparent;border-color:var(--ink2);color:#fff;margin-left:12px}
+.btn-outline:hover{border-color:#fff}
+section{max-width:1080px;margin:0 auto;padding:90px 24px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:600}
+h2{font-size:clamp(24px,4vw,34px);margin:6px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:linear-gradient(160deg,var(--navy3),var(--navy2));border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.card .pad{padding:18px 20px}
+.card .pad b{display:block;font-family:'Oswald';letter-spacing:.5px;margin-bottom:6px;color:var(--gold2)}
+.card .pad p{color:var(--ink2);font-size:13.5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split img{width:100%;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.notice{position:relative;background:linear-gradient(135deg,#1b2b63,#0d1a42);border:1px solid var(--gold);border-radius:14px;padding:28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.notice img{width:150px;height:110px;object-fit:cover;border-radius:10px}
+.notice .txt{flex:1;min-width:220px}
+.notice b{color:var(--gold2);font-family:'Oswald'}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--ink2);font-size:12px;padding:30px}
+
+#gate{max-width:380px;margin:20px auto 0;background:var(--navy3);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center}
+#gate input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font-size:16px;text-align:center;margin:14px 0;letter-spacing:2px}
+#err{color:#ff8a8a;font-size:13px;min-height:16px}
 #interne{display:none}
-.fiche{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px}
-.fiche h3{margin:0 0 4px;color:var(--accent)}
-.fiche .sub{color:var(--text2);font-size:13px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin:28px 0 20px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:30px;border:1px solid var(--line);background:var(--navy2);color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer}
+.tab.active{background:var(--gold);color:#231703;border-color:var(--gold)}
+.pane{display:none}
+.pane.active{display:block}
+.fiche{background:var(--navy3);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.fiche h3{color:var(--gold2);margin-bottom:4px}
+.fiche .sub{color:var(--ink2);font-size:13px;margin-bottom:14px}
 .fiche table{width:100%;border-collapse:collapse;font-size:13.5px}
-.fiche td{padding:6px 4px;border-top:1px solid var(--border);vertical-align:top}
-.fiche td:first-child{width:120px;color:var(--text2);font-weight:600}
-footer{text-align:center;color:var(--text2);font-size:12px;padding:28px 20px 40px}
+.fiche td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+.fiche td:first-child{width:120px;color:var(--gold2);font-weight:600}
+
+#form-recrue{background:var(--navy3);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:24px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+#form-recrue input,#form-recrue select{padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font-size:14px}
+#form-recrue button{grid-column:1/-1;justify-self:start}
+#liste-recrues{display:grid;gap:16px}
+.recrue{background:var(--navy3);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.recrue .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.recrue .top b{font-family:'Oswald';font-size:16px}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--navy);border:1px solid var(--line);color:var(--ink2)}
+.recrue label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2);margin:6px 0}
+.recrue textarea{width:100%;background:var(--navy);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px;font-size:13px;margin-top:8px}
+.recrue .del{color:#ff8a8a;font-size:12px;cursor:pointer;background:none;border:none}
+.statut{padding:5px 10px;border-radius:6px;background:var(--navy);border:1px solid var(--line);color:var(--ink);font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
- <b>GENDARMERIE NATIONALE · GGD 13</b>
- <nav><a href="#presentation">Présentation</a><a href="#concours">Concours</a><a href="#interne-acces">Espace brigade</a></nav>
+ <div class="brand"><img src="ecusson.png" alt=""><span>GENDARMERIE · GGD 13</span></div>
+ <nav><a href="#presentation">Présentation</a><a href="#concours">Concours</a><a href="#brigade">Espace brigade</a></nav>
 </header>
 
 <div class="hero">
- <h1>GROUPEMENT DE GENDARMERIE DÉPARTEMENTALE DES BOUCHES-DU-RHÔNE</h1>
- <p>Servir, protéger, s'engager. Rejoignez une institution exigeante, humaine et au service du public.</p>
- <a class="btn btn-gold" href="#concours">Nos concours</a>
- <a class="btn btn-outline" href="https://discord.gg/rVhrRVYDP">Rejoindre le Discord</a>
+ <img src="hero.jpg" alt="">
+ <div class="hero-content">
+  <div class="tag">GROUPEMENT DE GENDARMERIE DÉPARTEMENTALE</div>
+  <h1>Bouches-du-Rhône</h1>
+  <p>Servir, protéger, s'engager. Rejoignez une institution exigeante, humaine et au service du public.</p>
+  <a class="btn btn-gold" href="#concours">Nos concours</a>
+  <a class="btn btn-outline" href="https://discord.gg/rVhrRVYDP">Rejoindre le Discord</a>
+ </div>
 </div>
 
 <section id="presentation">
- <h2>Présentation</h2>
- <div class="grid">
-  <div class="card"><b>Unités</b><p>BTA, PSIG, SR PACA, GIGN, EDCF — des parcours variés selon votre profil et vos ambitions.</p></div>
-  <div class="card"><b>Hiérarchie</b><p>De Gendarme Adjoint Volontaire à Colonel, une progression complète avec filière formateurs.</p></div>
-  <div class="card"><b>Formation</b><p>CIAPT 1 et 2, GAIL/PIE, usage du LBD, aide-moniteur et instructeur PJ.</p></div>
+ <div class="eyebrow">QUI SOMMES-NOUS</div>
+ <h2>Présentation du groupement</h2>
+ <div class="split">
+  <img src="patrouille.jpg" alt="">
+  <div>
+   <p style="color:var(--ink2)">Le GGD 13 regroupe plusieurs unités spécialisées : <b style="color:var(--gold2)">BTA</b>, <b style="color:var(--gold2)">PSIG</b>, <b style="color:var(--gold2)">SR PACA</b>, <b style="color:var(--gold2)">GIGN</b> et <b style="color:var(--gold2)">EDCF</b>.
+   Une hiérarchie complète, de Gendarme Adjoint Volontaire à Colonel, avec une filière formateurs (aide-moniteur, moniteur IP, instructeur PJ).</p>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:40px">
+  <div class="card"><img src="terrain.jpg" alt=""><div class="pad"><b>Sur le terrain</b><p>Patrouilles, contrôles, interventions au quotidien.</p></div></div>
+  <div class="card"><img src="communication.jpg" alt=""><div class="pad"><b>Communication</b><p>Valoriser nos missions auprès du public.</p></div></div>
+  <div class="card"><img src="patrouille.jpg" alt=""><div class="pad"><b>Formation</b><p>CIAPT 1 et 2, GAIL/PIE, usage du LBD.</p></div></div>
  </div>
 </section>
 
 <section id="concours">
+ <div class="eyebrow">NOUS REJOINDRE</div>
  <h2>Nos concours</h2>
  <div class="grid">
-  <div class="card"><b>Gendarme Adjoint Volontaire (GAV)</b><p>Première expérience : vous assistez les gendarmes en brigade et sur le terrain.</p></div>
-  <div class="card"><b>Sous-officier de Gendarmerie (SOG)</b><p>Engagement avec plus de responsabilités : interventions, patrouilles, procédures.</p></div>
+  <div class="card"><img src="galon_gav.png" style="object-fit:contain;background:var(--navy);padding:20px"><div class="pad"><b>Gendarme Adjoint Volontaire</b><p>Première expérience : vous assistez les gendarmes en brigade et sur le terrain.</p></div></div>
+  <div class="card"><img src="galon_gsc.png" style="object-fit:contain;background:var(--navy);padding:20px"><div class="pad"><b>Sous-officier de Gendarmerie</b><p>Engagement avec plus de responsabilités : interventions, patrouilles, procédures.</p></div></div>
  </div>
- <div class="notice" style="margin-top:18px">
-  <b>🎥 Recrutement — Vidéaste</b><br>
-  La Gendarmerie recherche un vidéaste pour promouvoir ses missions et sa communication.
-  À la clé : une place de <b>sous-officier subalterne ou supérieur</b>, selon vos compétences.
-  Contactez le recrutement en MP sur Discord avec un exemple de vos réalisations.
+ <div class="notice" style="margin-top:28px">
+  <img src="videaste.jpg" alt="">
+  <div class="txt"><b>🎥 RECRUTEMENT — VIDÉASTE</b><br>
+  La Gendarmerie recherche un vidéaste pour promouvoir ses missions. À la clé : une place de sous-officier subalterne ou supérieur, selon vos compétences. Contactez le recrutement en MP sur Discord.</div>
  </div>
 </section>
 
-<section id="interne-acces">
+<section id="brigade">
+ <div class="eyebrow">ACCÈS RÉSERVÉ</div>
  <h2>Espace brigade</h2>
- <p style="color:var(--text2);font-size:14px">Réservé aux membres de la brigade : fiches de formation des nouveaux GAV et SOG.</p>
+ <p style="color:var(--ink2)">Réservé aux recruteurs et formateurs : fiches de formation et suivi des nouvelles recrues.</p>
  <div id="gate">
-  <div style="font-size:13px;color:var(--text2)">Code d'accès brigade</div>
+  <div style="font-size:13px;color:var(--ink2)">Code d'accès brigade</div>
   <input id="code" type="password" placeholder="Code" autocomplete="off">
   <div id="err"></div>
   <button class="btn btn-gold" id="valider" style="width:100%">Entrer</button>
  </div>
 
  <div id="interne">
-  <div class="fiche">
-   <h3>Fiche de formation — GAV</h3>
-   <div class="sub">Trame type pour l'intégration d'un élève GAV</div>
-   <table>
-    <tr><td>Objectif</td><td>Acquérir les bases réglementaires, le respect de la chaîne hiérarchique et les gestes de premier contact.</td></tr>
-    <tr><td>Durée</td><td>2 à 3 séances encadrées avant mise en patrouille autonome.</td></tr>
-    <tr><td>Modules</td><td>CIAPT 1 (procédures de contrôle), accueil du public, rédaction de rapport, radio et code procédure.</td></tr>
-    <tr><td>Encadrement</td><td>Un sous-officier référent évalue chaque sortie et complète la fiche de suivi.</td></tr>
-    <tr><td>Évaluation</td><td>Mise en situation notée (oral + pratique) avant confirmation du grade.</td></tr>
-   </table>
+  <div class="tabs">
+   <div class="tab active" data-t="recrues">Suivi des recrues</div>
+   <div class="tab" data-t="fiches">Fiches de formation</div>
   </div>
-  <div class="fiche">
-   <h3>Fiche de formation — Sous-officier (SOG)</h3>
-   <div class="sub">Trame type pour la prise de commandement de patrouille</div>
-   <table>
-    <tr><td>Objectif</td><td>Diriger une patrouille, gérer une intervention à risque, encadrer des GAV.</td></tr>
-    <tr><td>Durée</td><td>3 à 4 séances, dont une mise en situation complexe (forcené, accident, braquage).</td></tr>
-    <tr><td>Modules</td><td>CIAPT 2, GAIL/PIE, usage du LBD, gestion de garde à vue, légitime défense.</td></tr>
-    <tr><td>Encadrement</td><td>Un officier ou sous-officier supérieur valide chaque étape de la progression.</td></tr>
-    <tr><td>Évaluation</td><td>Entretien de commandement + débrief des situations rencontrées en patrouille.</td></tr>
-   </table>
+
+  <div class="pane active" id="pane-recrues">
+   <p style="color:var(--ink2);font-size:13px;margin-bottom:12px">⚠️ Ce suivi est enregistré uniquement sur cet appareil et ce navigateur : il n'est pas partagé entre les recruteurs.</p>
+   <div id="form-recrue">
+    <input id="r-nom" placeholder="Prénom et nom RP">
+    <select id="r-type"><option value="GAV">GAV</option><option value="SOG">Sous-officier (SOG)</option></select>
+    <input id="r-formateur" placeholder="Formateur référent">
+    <input id="r-date" type="date">
+    <button class="btn btn-gold" id="r-ajouter">Ajouter une recrue</button>
+   </div>
+   <div id="liste-recrues"></div>
+  </div>
+
+  <div class="pane" id="pane-fiches">
+   <div class="fiche">
+    <h3>Fiche de formation — GAV</h3>
+    <div class="sub">Trame type pour l'intégration d'un élève GAV</div>
+    <table>
+     <tr><td>Objectif</td><td>Acquérir les bases réglementaires, le respect de la chaîne hiérarchique et les gestes de premier contact.</td></tr>
+     <tr><td>Durée</td><td>2 à 3 séances encadrées avant mise en patrouille autonome.</td></tr>
+     <tr><td>Modules</td><td>CIAPT 1 (procédures de contrôle), accueil du public, rédaction de rapport, radio et code procédure.</td></tr>
+     <tr><td>Encadrement</td><td>Un sous-officier référent évalue chaque sortie et complète la fiche de suivi.</td></tr>
+     <tr><td>Évaluation</td><td>Mise en situation notée (oral + pratique) avant confirmation du grade.</td></tr>
+    </table>
+   </div>
+   <div class="fiche">
+    <h3>Fiche de formation — Sous-officier (SOG)</h3>
+    <div class="sub">Trame type pour la prise de commandement de patrouille</div>
+    <table>
+     <tr><td>Objectif</td><td>Diriger une patrouille, gérer une intervention à risque, encadrer des GAV.</td></tr>
+     <tr><td>Durée</td><td>3 à 4 séances, dont une mise en situation complexe.</td></tr>
+     <tr><td>Modules</td><td>CIAPT 2, GAIL/PIE, usage du LBD, garde à vue, légitime défense.</td></tr>
+     <tr><td>Encadrement</td><td>Un officier ou sous-officier supérieur valide chaque étape.</td></tr>
+     <tr><td>Évaluation</td><td>Entretien de commandement + débrief des situations rencontrées.</td></tr>
+    </table>
+   </div>
   </div>
  </div>
 </section>
@@ -124,10 +192,72 @@ document.getElementById('valider').onclick=function(){
  if(v==='GGD13'){
    document.getElementById('gate').style.display='none';
    document.getElementById('interne').style.display='block';
- } else {
-   document.getElementById('err').textContent='Code incorrect.';
- }
+   rendre();
+ } else { document.getElementById('err').textContent='Code incorrect.'; }
 };
+document.querySelectorAll('.tab').forEach(function(t){
+ t.onclick=function(){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('pane-'+t.dataset.t).classList.add('active');
+ };
+});
+
+var MODULES_GAV=["CIAPT 1 validé","Accueil du public","Rédaction de rapport","Radio et code procédure"];
+var MODULES_SOG=["CIAPT 2 validé","GAIL / PIE","Usage du LBD","Garde à vue","Légitime défense"];
+
+function charger(){ try{ return JSON.parse(localStorage.getItem('recrues_ggd13')||'[]'); }catch(e){ return []; } }
+function sauver(l){ localStorage.setItem('recrues_ggd13', JSON.stringify(l)); }
+
+document.getElementById('r-ajouter').onclick=function(){
+ var nom=document.getElementById('r-nom').value.trim();
+ if(!nom){ document.getElementById('r-nom').focus(); return; }
+ var l=charger();
+ l.push({
+  id:Date.now(), nom:nom, type:document.getElementById('r-type').value,
+  formateur:document.getElementById('r-formateur').value.trim(),
+  date:document.getElementById('r-date').value, statut:'En formation', notes:'',
+  modules:(document.getElementById('r-type').value==='GAV'?MODULES_GAV:MODULES_SOG).map(()=>false)
+ });
+ sauver(l);
+ document.getElementById('r-nom').value='';document.getElementById('r-formateur').value='';document.getElementById('r-date').value='';
+ rendre();
+};
+
+function rendre(){
+ var l=charger(); var cont=document.getElementById('liste-recrues'); cont.innerHTML='';
+ if(l.length===0){ cont.innerHTML='<p style="color:var(--ink2);font-size:13px">Aucune recrue enregistrée pour le moment.</p>'; return; }
+ l.slice().reverse().forEach(function(rec){
+  var mods=rec.type==='GAV'?MODULES_GAV:MODULES_SOG;
+  var div=document.createElement('div'); div.className='recrue';
+  var modsHtml=mods.map(function(m,i){
+   return '<label><input type="checkbox" data-id="'+rec.id+'" data-i="'+i+'" '+(rec.modules[i]?'checked':'')+'> '+m+'</label>';
+  }).join('');
+  div.innerHTML =
+   '<div class="top"><b>'+rec.nom+'</b> <span class="badge">'+rec.type+'</span></div>'+
+   '<div style="color:var(--ink2);font-size:13px;margin:6px 0">Formateur : '+(rec.formateur||'—')+' · Depuis le '+(rec.date||'—')+'</div>'+
+   '<select class="statut" data-id="'+rec.id+'">'+
+     ['En formation','Validé','En difficulté'].map(s=>'<option '+(rec.statut===s?'selected':'')+'>'+s+'</option>').join('')+
+   '</select>'+
+   modsHtml+
+   '<textarea placeholder="Notes du formateur…" data-id="'+rec.id+'">'+(rec.notes||'')+'</textarea>'+
+   '<div style="margin-top:8px;text-align:right"><button class="del" data-id="'+rec.id+'">Supprimer la fiche</button></div>';
+  cont.appendChild(div);
+ });
+ cont.querySelectorAll('input[type=checkbox]').forEach(function(c){
+  c.onchange=function(){ var l=charger(); var r=l.find(x=>x.id==c.dataset.id); r.modules[c.dataset.i]=c.checked; sauver(l); };
+ });
+ cont.querySelectorAll('select.statut').forEach(function(s){
+  s.onchange=function(){ var l=charger(); var r=l.find(x=>x.id==s.dataset.id); r.statut=s.value; sauver(l); };
+ });
+ cont.querySelectorAll('textarea').forEach(function(t){
+  t.onblur=function(){ var l=charger(); var r=l.find(x=>x.id==t.dataset.id); r.notes=t.value; sauver(l); };
+ });
+ cont.querySelectorAll('.del').forEach(function(b){
+  b.onclick=function(){ sauver(charger().filter(x=>x.id!=b.dataset.id)); rendre(); };
+ });
+}
 </script>
 </body>
 </html>
